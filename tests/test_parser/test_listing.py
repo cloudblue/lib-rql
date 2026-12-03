@@ -28,7 +28,7 @@ def list_transform(operator, prop, values):
 
 @pytest.mark.parametrize('operator', list_operators)
 @pytest.mark.parametrize('prop', OK_PROPS)
-@pytest.mark.parametrize('v1,v2', zip(OK_VALUES, REVERSED_OK_VALUES))
+@pytest.mark.parametrize('v1,v2', list(zip(OK_VALUES, REVERSED_OK_VALUES)))
 def test_list_ok(operator, prop, v1, v2):
     for v in (v1, v2):
         assert list_transform(operator, prop, (v,)) == (operator, prop, (v,))
@@ -43,7 +43,7 @@ def test_list_property_fail(operator, prop):
 
 
 @pytest.mark.parametrize('operator', list_operators)
-@pytest.mark.parametrize('v1,v2', zip(OK_VALUES, LIST_FAIL_VALUES))
+@pytest.mark.parametrize('v1,v2', list(zip(OK_VALUES, LIST_FAIL_VALUES)))
 def test_list_value_fail(operator, v1, v2):
     with pytest.raises(LarkError):
         list_transform(operator, 'prop', (v1, v2))
