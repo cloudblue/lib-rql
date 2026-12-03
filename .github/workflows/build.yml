@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Install poetry
         run: pipx install poetry
-      # Not 3.12: the locked flake8-commas 2.1 fails on the Python 3.12 tokenizer.
+      # Not 3.12: flake8 below 6 (pycodestyle 2.9) reports E231 in f-strings on the Python 3.12 tokenizer.
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
