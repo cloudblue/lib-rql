@@ -8,7 +8,14 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 2
+    # Room for the major updates that come as their own pull requests, next to the monthly group.
+    open-pull-requests-limit: 5
+    ignore:
+      # 0.12.0 fails 228 tests. Moving to lark 1.x is a separate change.
+      - dependency-name: "lark-parser"
+      # 12.2 and later break the docs build. Dependabot counts that as a minor update, so it would land in the group.
+      - dependency-name: "pymdown-extensions"
+        versions: [">=12.2"]
     groups:
       python-dependencies:
         applies-to: version-updates
@@ -27,3 +34,4 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
