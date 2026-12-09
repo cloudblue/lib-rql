@@ -20,7 +20,7 @@ def ordering_transform(props):
     return OrderingTransformer().transform(RQLParser.parse(query))
 
 
-@pytest.mark.parametrize('p1,p2', zip(OK_PROPS, REVERSED_OK_PROPS))
+@pytest.mark.parametrize('p1,p2', list(zip(OK_PROPS, REVERSED_OK_PROPS)))
 def test_ordering_ok(p1, p2):
     assert ordering_transform(('+{0}'.format(p1),)) == (p1,)
     assert ordering_transform(('-{0}'.format(p2),)) == ('-{0}'.format(p2),)
